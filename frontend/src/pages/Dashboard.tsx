@@ -10,7 +10,8 @@ import { CompanyContextId } from '../types/company';
 
 export const Dashboard: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    return window.localStorage.getItem('ayka_theme') === 'dark';
+    const saved = window.localStorage.getItem('ayka_theme');
+    return saved ? saved === 'dark' : true;
   });
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isInfoPanelOpen, setIsInfoPanelOpen] = useState(true);
@@ -96,7 +97,7 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#050B18] dark:text-slate-100">
       <Sidebar
         selectedCompany={selectedCompany}
         conversations={conversations}

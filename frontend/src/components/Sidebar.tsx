@@ -58,19 +58,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
 
-      {/* New Chat Button */}
-      <button
-        type="button"
-        onClick={() => {
-          onNewChat();
-          onCloseMobile();
-        }}
-        className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-all hover:from-blue-700 hover:to-indigo-700"
-      >
-        <Plus className="h-4 w-4" />
-        New Chat
-      </button>
-
       {/* Five Companies Section */}
       <div className="mb-5">
         <CompanyList

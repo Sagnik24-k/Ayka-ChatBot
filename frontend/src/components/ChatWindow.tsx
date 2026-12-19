@@ -53,9 +53,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [messages, isLoading]);
 
   return (
-    <div className="flex h-full flex-1 flex-col bg-slate-50/70 dark:bg-slate-950">
+    <div className="chat-bg-aesthetic flex h-full flex-1 flex-col">
       {/* Top Bar */}
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md dark:border-white/10 dark:bg-[#070F22]/70">
         <div className="flex items-center gap-3">
           <button
             type="button"
