@@ -14,7 +14,7 @@ export const Dashboard: React.FC = () => {
     return saved ? saved === 'dark' : true;
   });
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const [isInfoPanelOpen, setIsInfoPanelOpen] = useState(true);
+  const [isInfoPanelOpen, setIsInfoPanelOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
@@ -68,6 +68,7 @@ export const Dashboard: React.FC = () => {
 
   const handleSelectCompany = (companyId: CompanyContextId) => {
     setSelectedCompany(companyId);
+    setIsInfoPanelOpen(companyId !== 'all');
     if (messages.length > 0 && activeConversationId) {
       startNewChat(companyId);
     }
