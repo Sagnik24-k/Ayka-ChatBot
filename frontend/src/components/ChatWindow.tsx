@@ -58,7 +58,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   return (
     <div className="chat-bg-aesthetic flex h-full flex-1 flex-col">
       {/* Top Bar */}
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md dark:border-white/10 dark:bg-[#070F22]/70">
+      <header className="flex h-16 shrink-0 items-center justify-between bg-transparent px-4">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -68,26 +68,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           >
             <Menu className="h-5 w-5" />
           </button>
-
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Ayka Chatbot
-                </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Online
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Context: <span className="font-medium text-indigo-600 dark:text-indigo-400">{selectedCompanyName}</span>
-              </p>
-            </div>
-          </div>
         </div>
 
         <div className="flex items-center gap-1.5">

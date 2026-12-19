@@ -21,7 +21,7 @@ export const Login: React.FC = () => {
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">
-              Ayka Chatbot
+              AykaRobo
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Your Smart Company Assistant
@@ -62,7 +62,7 @@ export const Login: React.FC = () => {
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:from-blue-700 hover:to-indigo-700"
           >
-            Continue to Ayka Chatbot
+            Continue to AykaRobo
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>

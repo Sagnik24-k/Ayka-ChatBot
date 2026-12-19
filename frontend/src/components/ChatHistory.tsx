@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   MessageSquare,
   Search,
@@ -6,6 +7,7 @@ import {
   Trash2,
   Check,
   X,
+  ArrowRight,
 } from 'lucide-react';
 import { Conversation } from '../types/chat';
 
@@ -62,9 +64,18 @@ export const ChatHistory: React.FC<ChatHistoryProps> = ({
         <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
           Recent Conversations
         </span>
-        <span className="text-[10px] text-slate-400 dark:text-slate-500">
-          {conversations.length}
-        </span>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-slate-400 dark:text-slate-500">
+            {conversations.length}
+          </span>
+          <Link
+            to="/history"
+            title="View all conversation details"
+            className="rounded p-0.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
+          >
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       <div className="relative mb-2">
