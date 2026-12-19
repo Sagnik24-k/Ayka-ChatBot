@@ -32,16 +32,16 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, isLoading }) => {
   };
 
   return (
-    <div className="border-t border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+    <div className="bg-transparent px-4 py-3">
       <div className="mx-auto max-w-3xl">
-        <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-2 shadow-sm transition-colors focus-within:border-indigo-400 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-800/80 dark:focus-within:border-indigo-500 dark:focus-within:bg-slate-800">
+        <div className="flex items-end gap-2 rounded-2xl border border-slate-200/70 bg-white/75 p-2 shadow-sm backdrop-blur-sm transition-colors focus-within:border-indigo-400 focus-within:bg-white/95 focus-within:ring-2 focus-within:ring-indigo-500/15 dark:border-slate-700/70 dark:bg-slate-800/75 dark:focus-within:border-indigo-500 dark:focus-within:bg-slate-800/95">
           <textarea
             ref={textareaRef}
             rows={1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask Ayka anything about our companies..."
+            placeholder="Ask anything about Ayka"
             disabled={isLoading}
             className="max-h-36 min-h-[40px] flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none disabled:opacity-60 dark:text-slate-100 dark:placeholder-slate-500"
           />
@@ -60,12 +60,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, isLoading }) => {
             )}
           </button>
         </div>
-
-        <p className="mt-1.5 text-center text-[11px] text-slate-400 dark:text-slate-500">
-          Press <kbd className="rounded bg-slate-100 px-1 py-0.5 font-sans dark:bg-slate-800">Enter</kbd> to send,{' '}
-          <kbd className="rounded bg-slate-100 px-1 py-0.5 font-sans dark:bg-slate-800">Shift + Enter</kbd> for a new line.
-          Answers are sourced strictly from the connected company knowledge base.
-        </p>
       </div>
     </div>
   );
