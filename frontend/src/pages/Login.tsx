@@ -13,18 +13,18 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <div className="chat-bg-aesthetic flex min-h-screen items-center justify-center p-4">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#0b192c]/80 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20">
             <Bot className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold text-white">
               AykaRobo
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Your Smart Company Assistant
+            <p className="text-xs text-slate-400">
+              Your Smart Solar Company Assistant
             </p>
           </div>
         </div>
