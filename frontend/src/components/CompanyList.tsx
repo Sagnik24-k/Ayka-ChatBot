@@ -78,7 +78,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold">All Companies</p>
             <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
-              Search across all 5 companies
+              Search across all 6 companies
             </p>
           </div>
           {selectedCompany === 'all' && (

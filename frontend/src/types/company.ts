@@ -3,7 +3,8 @@ export type SpecificCompanyId =
   | 'company-two'
   | 'company-three'
   | 'company-four'
-  | 'company-five';
+  | 'company-five'
+  | 'company-six';
 
 export type CompanyContextId = 'all' | SpecificCompanyId;
 

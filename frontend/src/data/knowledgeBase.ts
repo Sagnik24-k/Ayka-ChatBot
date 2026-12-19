@@ -4,6 +4,7 @@ import { companyTwoKnowledge } from './companyTwo';
 import { companyThreeKnowledge } from './companyThree';
 import { companyFourKnowledge } from './companyFour';
 import { companyFiveKnowledge } from './companyFive';
+import { companySixKnowledge } from './companySix';
 
 export const KNOWLEDGE_BASE: Record<SpecificCompanyId, CompanyKnowledge> = {
   'company-one': companyOneKnowledge,
@@ -11,6 +12,7 @@ export const KNOWLEDGE_BASE: Record<SpecificCompanyId, CompanyKnowledge> = {
   'company-three': companyThreeKnowledge,
   'company-four': companyFourKnowledge,
   'company-five': companyFiveKnowledge,
+  'company-six': companySixKnowledge,
 };
 
 export const ALL_COMPANIES_KNOWLEDGE: CompanyKnowledge[] = [
@@ -19,6 +21,7 @@ export const ALL_COMPANIES_KNOWLEDGE: CompanyKnowledge[] = [
   companyThreeKnowledge,
   companyFourKnowledge,
   companyFiveKnowledge,
+  companySixKnowledge,
 ];
 
 export function getKnowledgeByContext(context: CompanyContextId): CompanyKnowledge[] {

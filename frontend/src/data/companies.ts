@@ -7,7 +7,7 @@ import { CompanyInfo } from '../types/company';
 export const COMPANIES: CompanyInfo[] = [
   {
     id: 'company-one',
-    name: 'Company One',
+    name: 'Nexon Power',
     tagline: 'Enterprise Cloud & Infrastructure',
     icon: 'Building2',
     accentGradient: 'from-blue-600 to-indigo-600',
@@ -29,7 +29,7 @@ export const COMPANIES: CompanyInfo[] = [
   },
   {
     id: 'company-two',
-    name: 'Company Two',
+    name: 'Ayka One',
     tagline: 'AI Analytics & Data Intelligence',
     icon: 'Cpu',
     accentGradient: 'from-indigo-600 to-purple-600',
@@ -51,7 +51,7 @@ export const COMPANIES: CompanyInfo[] = [
   },
   {
     id: 'company-three',
-    name: 'Company Three',
+    name: 'Kavaz',
     tagline: 'Omnichannel E-Commerce Solutions',
     icon: 'ShoppingBag',
     accentGradient: 'from-purple-600 to-fuchsia-600',
@@ -73,7 +73,7 @@ export const COMPANIES: CompanyInfo[] = [
   },
   {
     id: 'company-four',
-    name: 'Company Four',
+    name: 'Ayka Engitech',
     tagline: 'Digital Health & Telemedicine',
     icon: 'HeartPulse',
     accentGradient: 'from-sky-600 to-blue-600',
@@ -95,7 +95,7 @@ export const COMPANIES: CompanyInfo[] = [
   },
   {
     id: 'company-five',
-    name: 'Company Five',
+    name: 'Ayka Green',
     tagline: 'Modern Business Banking & FinTech',
     icon: 'Landmark',
     accentGradient: 'from-violet-600 to-indigo-600',
@@ -113,6 +113,26 @@ export const COMPANIES: CompanyInfo[] = [
       { label: 'Support Hours', value: 'Mon–Fri, 7:00 AM – 10:00 PM EST' },
       { label: 'Headquarters', value: 'Chicago, IL' },
       { label: 'Email', value: 'support@companyfive.example.com' },
+    ],
+  },
+  {
+    id: 'company-six',
+    name: 'BuraQ',
+    tagline: 'Connected Website',
+    icon: 'Building2',
+    accentGradient: 'from-cyan-600 to-teal-600',
+    badgeColor: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800',
+    websiteUrl: 'https://buraq.example.com',
+    description:
+      'BuraQ is a connected website in the Ayka Chatbot workspace. Update this placeholder description and details with your actual BuraQ information.',
+    services: [
+      'Service One',
+      'Service Two',
+      'Service Three',
+    ],
+    quickInfo: [
+      { label: 'Support Hours', value: 'Contact for hours' },
+      { label: 'Email', value: 'support@buraq.example.com' },
     ],
   },
 ];
