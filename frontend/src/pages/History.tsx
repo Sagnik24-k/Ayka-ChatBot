@@ -183,7 +183,7 @@ export const History: React.FC = () => {
                       }`}
                     >
                       <span className="mb-1 text-[11px] font-medium text-slate-400">
-                        {msg.role === 'user' ? 'You' : 'Ayka Assistant'} •{' '}
+                        {msg.role === 'user' ? 'You' : 'AykaRobo'} •{' '}
                         {new Date(msg.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',

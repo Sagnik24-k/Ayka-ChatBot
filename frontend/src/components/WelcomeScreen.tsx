@@ -10,7 +10,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   selectedCompanyName,
 }) => {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-10 text-center">
+    <div className="mx-auto flex h-full min-h-full w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-10 text-center">
       <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/25">
         <Sparkles className="h-7 w-7" />
       </div>
@@ -20,7 +20,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       </span>
 
       <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-        Hello! Welcome to Ayka Chatbot.
+        Hello! Welcome to AykaRobo.
       </h1>
     </div>
   );
