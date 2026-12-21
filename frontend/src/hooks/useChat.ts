@@ -85,8 +85,12 @@ export function useChat({ onSaveConversation, onError }: UseChatOptions) {
           createdAt: messages.length === 0 ? now : finalMessages[0].timestamp,
           updatedAt: new Date().toISOString(),
         });
-      } catch {
-        onError?.('Unable to process your request. Please try again.');
+      } catch (err) {
+        onError?.(
+          err instanceof Error
+            ? err.message
+            : 'Unable to process your request. Please try again.'
+        );
       } finally {
         setIsLoading(false);
       }

@@ -1,5 +1,6 @@
 import { getKnowledgeByContext } from '../data/knowledgeBase';
 import { CompanyContextId, CompanyKnowledge } from '../types/company';
+import contextText from '../../context.txt?raw';
 
 export const FALLBACK_RESPONSE =
   "I'm sorry, but I don't currently have that information in my knowledge base. Please contact the relevant company for further assistance.";
@@ -169,7 +170,16 @@ function searchCompanyKnowledge(
     }
   }
 
-  if (matchedSections.length > 0 && totalScore >= 2) {
+  if (matchedSections.length === 0) {
+    const overviewText = `${knowledge.companyName} ${knowledge.introduction} ${knowledge.aboutUs} ${knowledge.address}`.toLowerCase();
+    const hits = tokens.filter((t) => overviewText.includes(t)).length;
+    if (hits > 0) {
+      totalScore += hits;
+      matchedSections.push(`${knowledge.introduction}\n${knowledge.aboutUs}`);
+    }
+  }
+
+  if (matchedSections.length > 0 && totalScore >= 1) {
     return {
       score: totalScore,
       response: `**${knowledge.companyName}**\n${matchedSections.join('\n')}`,
@@ -195,6 +205,25 @@ export async function generateChatResponse(
     return { content: FALLBACK_RESPONSE, sources: [] };
   }
 
+  // Reply strictly through OpenRouter API (/api/chat middleware)
+  const apiRes = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      messages: [{ role: 'user', content: trimmed }],
+    }),
+  });
+
+  const data = await apiRes.json().catch(() => null);
+  if (!apiRes.ok) {
+    throw new Error(data?.error || `OpenRouter API error (HTTP ${apiRes.status})`);
+  }
+
+  return {
+    content: data?.reply || FALLBACK_RESPONSE,
+    sources: ['OpenRouter AI (context.txt)'],
+  };
+
   const knowledgeList = getKnowledgeByContext(companyContext);
   const results: { companyName: string; score: number; response: string }[] = [];
 
@@ -210,6 +239,31 @@ export async function generateChatResponse(
   }
 
   if (results.length === 0) {
+    const tokens = tokenize(trimmed);
+    if (tokens.length > 0 && contextText) {
+      const blocks = contextText
+        .split(/\r?\n\s*\r?\n/)
+        .map((b) => b.trim())
+        .filter((b) => b.length > 20);
+
+      const scoredBlocks = blocks
+        .map((block) => {
+          const lower = block.toLowerCase();
+          const hits = tokens.filter((t) => lower.includes(t)).length;
+          return { block, hits };
+        })
+        .filter((item) => item.hits > 0)
+        .sort((a, b) => b.hits - a.hits)
+        .slice(0, 3);
+
+      if (scoredBlocks.length > 0) {
+        return {
+          content: scoredBlocks.map((s) => s.block).join('\n\n'),
+          sources: ['Ayka Group Knowledge Base (context.txt)'],
+        };
+      }
+    }
+
     return {
       content: FALLBACK_RESPONSE,
       sources: [],
