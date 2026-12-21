@@ -39,9 +39,6 @@ export const CompanyOverview: React.FC<CompanyOverviewProps> = ({
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-emerald-50/95">
-          {profile.description}
-        </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a
             href={profile.officialWebsite}
@@ -106,22 +103,6 @@ export const CompanyOverview: React.FC<CompanyOverviewProps> = ({
             {profile.headquarters}
           </p>
         </div>
-      </div>
-
-      {/* Official Website Link Card */}
-      <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-          Official Website
-        </p>
-        <a
-          href={profile.officialWebsite}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline decoration-emerald-400/60 underline-offset-2 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
-        >
-          {profile.officialWebsite}
-          <ExternalLink className="h-3 w-3" />
-        </a>
       </div>
     </div>
   );

@@ -38,10 +38,6 @@ export const EngitechOverview: React.FC<EngitechOverviewProps> = ({
           </div>
         </div>
 
-        <p className="mt-3 text-xs leading-relaxed text-slate-200">
-          {profile.description}
-        </p>
-
         <div className="mt-4 flex flex-wrap gap-2">
           <a
             href={profile.officialWebsite}

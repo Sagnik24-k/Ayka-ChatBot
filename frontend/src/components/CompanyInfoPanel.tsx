@@ -336,10 +336,6 @@ export const CompanyInfoPanel: React.FC<CompanyInfoPanelProps> = ({
             </p>
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            {company.description}
-          </p>
-
           <a
             href={company.websiteUrl}
             target="_blank"
