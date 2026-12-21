@@ -1,0 +1,10 @@
+BURAQ
+Tagline: Connected Website
+Source: https://buraq.example.com
+
+1. COMPANY OVERVIEW
+BuraQ is a connected website in the Ayka Chatbot workspace.
+
+2. CONTACT DETAILS
+Support Hours: Contact for hours
+Email: support@buraq.example.com
