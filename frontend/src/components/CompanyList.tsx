@@ -5,6 +5,9 @@ import {
   ShoppingBag,
   HeartPulse,
   Landmark,
+  Sun,
+  Factory,
+  Zap,
   Globe,
   Search,
 } from 'lucide-react';
@@ -22,6 +25,9 @@ const ICON_MAP: Record<CompanyIconName, React.FC<{ className?: string }>> = {
   ShoppingBag,
   HeartPulse,
   Landmark,
+  Sun,
+  Factory,
+  Zap,
 };
 
 export const CompanyList: React.FC<CompanyListProps> = ({

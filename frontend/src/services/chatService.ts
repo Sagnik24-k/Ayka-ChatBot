@@ -93,14 +93,19 @@ function searchCompanyKnowledge(
   }
 
   if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan')) {
-    return { score: 10, response: formatPricing(knowledge) };
+    if (knowledge.pricing.length > 0) {
+      return { score: 10, response: formatPricing(knowledge) };
+    }
   }
 
-  if (q.includes('service')) {
+  const isSpecificCapabilityQuery =
+    /\b(does|do|is|are|can)\b.*\b(provide|offer|have|do|support|include)\b/.test(q);
+
+  if (q.includes('service') && !isSpecificCapabilityQuery) {
     return { score: 10, response: formatServices(knowledge) };
   }
 
-  if (q.includes('product') || q.includes('solution')) {
+  if ((q.includes('product') || q.includes('solution')) && !isSpecificCapabilityQuery) {
     return { score: 10, response: formatProducts(knowledge) };
   }
 

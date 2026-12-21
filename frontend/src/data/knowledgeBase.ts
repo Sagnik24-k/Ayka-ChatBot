@@ -1,26 +1,26 @@
 import { CompanyContextId, CompanyKnowledge, SpecificCompanyId } from '../types/company';
-import { companyOneKnowledge } from './companyOne';
+import { nexonPowerKnowledge } from './nexonPower';
 import { companyTwoKnowledge } from './companyTwo';
 import { companyThreeKnowledge } from './companyThree';
-import { companyFourKnowledge } from './companyFour';
-import { companyFiveKnowledge } from './companyFive';
+import { aykaEngitechKnowledge } from './aykaEngitech';
+import { aykaGreenKnowledge } from './aykaGreen';
 import { companySixKnowledge } from './companySix';
 
 export const KNOWLEDGE_BASE: Record<SpecificCompanyId, CompanyKnowledge> = {
-  'company-one': companyOneKnowledge,
+  'company-one': nexonPowerKnowledge,
   'company-two': companyTwoKnowledge,
   'company-three': companyThreeKnowledge,
-  'company-four': companyFourKnowledge,
-  'company-five': companyFiveKnowledge,
+  'company-four': aykaEngitechKnowledge,
+  'company-five': aykaGreenKnowledge,
   'company-six': companySixKnowledge,
 };
 
 export const ALL_COMPANIES_KNOWLEDGE: CompanyKnowledge[] = [
-  companyOneKnowledge,
+  nexonPowerKnowledge,
   companyTwoKnowledge,
   companyThreeKnowledge,
-  companyFourKnowledge,
-  companyFiveKnowledge,
+  aykaEngitechKnowledge,
+  aykaGreenKnowledge,
   companySixKnowledge,
 ];
 

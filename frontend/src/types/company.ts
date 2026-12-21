@@ -13,7 +13,10 @@ export type CompanyIconName =
   | 'Cpu'
   | 'ShoppingBag'
   | 'HeartPulse'
-  | 'Landmark';
+  | 'Landmark'
+  | 'Sun'
+  | 'Factory'
+  | 'Zap';
 
 export interface CompanyInfo {
   id: SpecificCompanyId;
