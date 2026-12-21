@@ -102,11 +102,10 @@ export const History: React.FC = () => {
                     key={conv.id}
                     type="button"
                     onClick={() => setSelectedId(conv.id)}
-                    className={`w-full rounded-xl p-3 text-left transition-all ${
-                      isActive
-                        ? 'bg-indigo-50 text-indigo-900 ring-1 ring-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-100'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'
-                    }`}
+                    className={`w-full rounded-xl p-3 text-left transition-all ${isActive
+                      ? 'bg-indigo-50 text-indigo-900 ring-1 ring-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-100'
+                      : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <p className="truncate text-sm font-semibold">
@@ -178,9 +177,8 @@ export const History: React.FC = () => {
                   selected.messages.map((msg) => (
                     <div
                       key={msg.id}
-                      className={`flex flex-col ${
-                        msg.role === 'user' ? 'items-end' : 'items-start'
-                      }`}
+                      className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'
+                        }`}
                     >
                       <span className="mb-1 text-[11px] font-medium text-slate-400">
                         {msg.role === 'user' ? 'You' : 'AykaRobo'} •{' '}
@@ -190,11 +188,10 @@ export const History: React.FC = () => {
                         })}
                       </span>
                       <div
-                        className={`max-w-2xl whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                          msg.role === 'user'
-                            ? 'bg-indigo-600 text-white'
-                            : 'border border-slate-200 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100'
-                        }`}
+                        className={`max-w-2xl whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${msg.role === 'user'
+                          ? 'bg-indigo-600 text-white'
+                          : 'border border-slate-200 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100'
+                          }`}
                       >
                         {msg.content}
                       </div>
