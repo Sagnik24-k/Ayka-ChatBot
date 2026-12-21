@@ -205,11 +205,16 @@ export async function generateChatResponse(
     return { content: FALLBACK_RESPONSE, sources: [] };
   }
 
+  const selectedCompany =
+    companyContext === 'all' ? null : getCompanyById(companyContext);
+
   // Reply strictly through OpenRouter API (/api/chat middleware)
   const apiRes = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      companyContext,
+      companyName: selectedCompany?.name || 'All Companies',
       messages: [{ role: 'user', content: trimmed }],
     }),
   });

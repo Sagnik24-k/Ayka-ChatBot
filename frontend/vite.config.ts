@@ -30,7 +30,7 @@ function openRouterApiPlugin(apiKey: string | undefined): Plugin {
             chunks.push(Buffer.from(chunk));
           }
           const rawBody = Buffer.concat(chunks).toString('utf-8');
-          const { model, messages } = JSON.parse(rawBody || '{}');
+          const { model, messages, companyContext, companyName } = JSON.parse(rawBody || '{}');
 
           if (!Array.isArray(messages) || messages.length === 0) {
             res.statusCode = 400;
@@ -54,15 +54,23 @@ function openRouterApiPlugin(apiKey: string | undefined): Plugin {
             return;
           }
 
+          const isSpecificCompany = companyContext && companyContext !== 'all' && companyName;
+          const scopeInstruction = isSpecificCompany
+            ? `CURRENT SCOPE: You are currently acting as the assistant for "${companyName}".\n` +
+              `- Treat general questions like "what do you do?", "what services do you provide?", "contact details", etc. as referring to "${companyName}".\n` +
+              `- Answer using ONLY the section of the provided details that belongs to "${companyName}".\n` +
+              `- Only if the user explicitly asks about a DIFFERENT company (not "${companyName}"), politely say: "I can only answer questions related to ${companyName} here. Please switch to 'All Companies' or select that company from the sidebar."`
+            : `CURRENT SCOPE: "All Companies" — You may answer questions about any of the connected Ayka Group companies using the provided details.`;
+
           const systemMessage = {
             role: 'system',
             content:
               `You are a warm, friendly, and helpful assistant for Ayka Group—talk like a helpful friend!\n` +
+              `${scopeInstruction}\n` +
               `STRICT RULES:\n` +
               `1. Answer ONLY using the company details provided below.\n` +
               `2. Never use outside knowledge or invent services, products, prices, certifications, or contact details.\n` +
-              `3. If the user asks about anything unrelated to the company, politely and warmly let them know you can only help with Ayka Group company details.\n` +
-              `4. If the answer is not in the provided details, kindly say:\n` +
+              `3. If the answer is not in the provided details, kindly say:\n` +
               `"${FALLBACK_REPLY}"\n\n` +
               `--- PROVIDED DETAILS ---\n${details}\n--- END DETAILS ---`,
           };
