@@ -58,7 +58,7 @@ export function useChat({ onSaveConversation, onError }: UseChatOptions) {
       }
 
       try {
-        const result = await generateChatResponse(trimmed, selectedCompany);
+        const result = await generateChatResponse(trimmed, selectedCompany, messages);
         const botMessage: ChatMessage = {
           id: `msg_${Date.now()}_bot`,
           role: 'assistant',

@@ -67,10 +67,11 @@ export const Dashboard: React.FC = () => {
       : getCompanyById(selectedCompany)?.name ?? 'All Companies';
 
   const handleSelectCompany = (companyId: CompanyContextId) => {
-    setSelectedCompany(companyId);
     setIsInfoPanelOpen(companyId !== 'all');
-    if (messages.length > 0 && activeConversationId) {
+    if (companyId !== selectedCompany) {
       startNewChat(companyId);
+    } else {
+      setSelectedCompany(companyId);
     }
   };
 

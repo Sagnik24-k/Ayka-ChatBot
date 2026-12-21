@@ -1,0 +1,17 @@
+AYKA ONE
+Tagline: AI Analytics & Data Intelligence
+Source: https://companytwo.example.com
+
+1. COMPANY OVERVIEW
+Ayka One delivers real-time business intelligence, predictive analytics, and automated data pipelines for data-driven organizations.
+
+2. SERVICES
+- Predictive Analytics
+- Custom BI Dashboards
+- ETL Data Pipelines
+- Data Warehouse Consulting
+
+3. CONTACT DETAILS
+Support Hours: Mon–Fri, 8:00 AM – 8:00 PM EST
+Headquarters: New York, NY
+Email: hello@companytwo.example.com

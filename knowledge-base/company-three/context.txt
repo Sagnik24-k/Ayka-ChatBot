@@ -1,0 +1,17 @@
+KAVAZ
+Tagline: Omnichannel E-Commerce Solutions
+Source: https://companythree.example.com
+
+1. COMPANY OVERVIEW
+Kavaz powers online storefronts, inventory synchronization, and global payment processing for retail brands.
+
+2. SERVICES
+- Headless Storefront Builder
+- Inventory & Order Sync
+- Global Payment Gateway
+- Customer Loyalty Programs
+
+3. CONTACT DETAILS
+Support Hours: Mon–Sat, 9:00 AM – 9:00 PM PST
+Headquarters: Austin, TX
+Email: care@companythree.example.com
