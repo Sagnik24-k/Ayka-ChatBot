@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Menu,
   MessageSquarePlus,
@@ -9,7 +8,6 @@ import {
   Sun,
   Moon,
   Sparkles,
-  LogIn,
 } from 'lucide-react';
 import { ChatMessage as ChatMessageType, FeedbackType } from '../types/chat';
 import { ChatMessage } from './ChatMessage';
@@ -48,7 +46,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   onFeedback,
   onCopyMessage,
 }) => {
-  const navigate = useNavigate();
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -113,16 +110,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             ) : (
               <PanelRightOpen className="h-4 w-4" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/login')}
-            title="Login"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300/60 bg-transparent px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100/60 dark:border-white/20 dark:text-slate-200 dark:hover:bg-white/10"
-          >
-            <LogIn className="h-3.5 w-3.5" />
-            Login
           </button>
         </div>
       </header>
