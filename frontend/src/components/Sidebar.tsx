@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Plus, X } from 'lucide-react';
+import { Bot, X } from 'lucide-react';
 import { CompanyContextId } from '../types/company';
 import { Conversation } from '../types/chat';
 import { CompanyList } from './CompanyList';
@@ -24,7 +24,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeConversationId,
   isMobileOpen,
   onCloseMobile,
-  onNewChat,
   onSelectCompany,
   onSelectConversation,
   onRenameConversation,

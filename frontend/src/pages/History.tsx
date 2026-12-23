@@ -93,8 +93,8 @@ export const History: React.FC = () => {
               filtered.map((conv) => {
                 const isActive = selected?.id === conv.id;
                 const company =
-                  conv.companyContext && conv.companyContext !== 'all'
-                    ? getCompanyById(conv.companyContext)?.name
+                  conv.companyId && conv.companyId !== 'all'
+                    ? getCompanyById(conv.companyId)?.name
                     : 'All Companies';
 
                 return (

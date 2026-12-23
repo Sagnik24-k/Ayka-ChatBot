@@ -12,9 +12,12 @@ import {
   Gauge,
   Mail,
   Radio,
+  Server,
+  Settings,
   Shield,
   Sun,
   TowerControl,
+  Wrench,
   Zap,
 } from 'lucide-react';
 import { AYKA_ENGITECH_PROFILE, EngitechIconName } from '../data/aykaEngitech';
@@ -36,6 +39,9 @@ const ICON_MAP: Record<EngitechIconName, React.FC<{ className?: string }>> = {
   Gauge,
   Factory,
   Compass,
+  Server,
+  Settings,
+  Wrench,
 };
 
 export const EngitechServices: React.FC<EngitechServicesProps> = ({

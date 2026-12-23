@@ -11,7 +11,11 @@ export type EngitechIconName =
   | 'Activity'
   | 'Server'
   | 'Wrench'
-  | 'Factory';
+  | 'Factory'
+  | 'Cable'
+  | 'TowerControl'
+  | 'Gauge'
+  | 'Compass';
 
 export interface EngitechServiceItem {
   id: string;
@@ -234,14 +238,26 @@ export const AYKA_ENGITECH_PROFILE = {
 export const aykaEngitechKnowledge: CompanyKnowledge = {
   companyId: 'company-four',
   companyName: 'AYKA Engitech Private Limited',
-  overview: AYKA_ENGITECH_PROFILE.overview,
+  websiteUrl: 'https://aykaengitech.com/',
+  introduction: AYKA_ENGITECH_PROFILE.overview,
+  aboutUs: AYKA_ENGITECH_PROFILE.overview,
+  products: AYKA_ENGITECH_PROFILE.products.map((p) => ({
+    name: p.name,
+    description: p.description,
+  })),
   services: AYKA_ENGITECH_PROFILE.services.map((s) => ({
-    id: s.id,
     name: s.title,
     description: s.description,
-    activities: s.details,
-    keywords: [s.title.toLowerCase(), s.id],
+    details: s.details.join(' '),
   })),
+  pricing: [],
+  contact: {
+    email: AYKA_ENGITECH_PROFILE.contact.email,
+    phone: AYKA_ENGITECH_PROFILE.contact.phone,
+    supportHours: AYKA_ENGITECH_PROFILE.contact.businessHours,
+    website: 'https://aykaengitech.com/',
+  },
+  address: AYKA_ENGITECH_PROFILE.contact.address,
   faqs: [
     {
       question: 'What is AYKA Engitech?',
@@ -252,18 +268,10 @@ export const aykaEngitechKnowledge: CompanyKnowledge = {
       answer: `Email: ${AYKA_ENGITECH_PROFILE.contact.email} (HR: ${AYKA_ENGITECH_PROFILE.contact.hrEmail}), Phone: ${AYKA_ENGITECH_PROFILE.contact.phone}, Address: ${AYKA_ENGITECH_PROFILE.contact.address}.`,
     },
   ],
-  keywords: [
-    'ayka engitech',
-    'engitech',
-    'mcc',
-    'pcc',
-    'apfc',
-    'vfd',
-    'switchboard',
-    'scada',
-    'plc',
-    'gps',
-    'automation',
-    'solar',
+  policies: [],
+  additionalInfo: [
+    'Founded in 2021.',
+    'Headquarters: Kolkata, West Bengal, India.',
+    'Manufacturing facility: Murshidabad, West Bengal, India.',
   ],
 };

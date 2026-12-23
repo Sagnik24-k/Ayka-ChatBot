@@ -7,7 +7,6 @@ import {
   PanelRightClose,
   Sun,
   Moon,
-  Sparkles,
 } from 'lucide-react';
 import { ChatMessage as ChatMessageType, FeedbackType } from '../types/chat';
 import { ChatMessage } from './ChatMessage';
